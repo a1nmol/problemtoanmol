@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Hey I'm Anmol</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,sans-serif;background:#f5f5f2;color:#1a1a1a;min-height:100vh;padding:0 0 5rem;}
+.page{max-width:520px;margin:0 auto;padding:0 16px;}
+
+.header{background:#f5f5f2;padding:32px 16px 0;max-width:520px;margin:0 auto;}
+.avatar-wrap{position:relative;display:inline-block;margin-bottom:18px;}
+.avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:center top;display:block;border:3px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,0.12);}
+.status-dot{position:absolute;bottom:4px;right:4px;width:14px;height:14px;border-radius:50%;background:#22c55e;border:2.5px solid #f5f5f2;}
+.hero-name{font-size:26px;font-weight:700;color:#1a1a1a;letter-spacing:-0.5px;margin-bottom:4px;}
+.hero-sub{font-size:14px;color:#888;margin-bottom:16px;line-height:1.5;}
+.hero-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px;}
+.hero-chip{font-size:11px;padding:4px 10px;border-radius:100px;background:#fff;border:0.5px solid rgba(0,0,0,0.1);color:#666;}
+.hero-chip.accent{background:#EEEDFE;border-color:#AFA9EC;color:#3C3489;}
+
+.section{background:#fff;border:0.5px solid rgba(0,0,0,0.08);border-radius:18px;padding:18px;margin-bottom:10px;}
+.section-label{font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#bbb;margin-bottom:12px;}
+.section-body{font-size:14px;color:#666;line-height:1.75;}
+
+.built-item{display:flex;gap:13px;padding:12px 0;border-bottom:0.5px solid rgba(0,0,0,0.06);}
+.built-item:last-child{border-bottom:none;padding-bottom:0;}
+.built-item:first-child{padding-top:0;}
+.built-icon{width:36px;height:36px;border-radius:10px;background:#f5f5f2;border:0.5px solid rgba(0,0,0,0.07);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:17px;}
+.built-title{font-size:13px;font-weight:600;color:#1a1a1a;margin-bottom:1px;}
+.built-meta{font-size:11px;color:#bbb;margin-bottom:4px;}
+.built-desc{font-size:12px;color:#888;line-height:1.55;}
+.built-badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:100px;background:#EEEDFE;border:0.5px solid #AFA9EC;color:#534AB7;margin-top:5px;}
+
+.link-row{display:flex;gap:8px;margin-top:14px;}
+.link-btn{flex:1;text-align:center;padding:10px 0;border-radius:10px;background:#f5f5f2;border:0.5px solid rgba(0,0,0,0.08);color:#555;font-size:13px;text-decoration:none;font-weight:500;transition:all 0.15s;}
+.link-btn:hover{background:#EEEDFE;border-color:#AFA9EC;color:#534AB7;}
+
+.form-wrap{background:#fff;border:0.5px solid rgba(0,0,0,0.08);border-radius:18px;padding:20px;margin-bottom:10px;}
+.form-title{font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:4px;}
+.form-sub{font-size:13px;color:#aaa;margin-bottom:20px;line-height:1.5;}
+
+.progress-row{display:flex;align-items:center;gap:10px;margin-bottom:22px;}
+.prog-dots{display:flex;gap:5px;}
+.prog-dot{width:6px;height:6px;border-radius:50%;background:#e8e8e8;transition:all 0.2s;}
+.prog-dot.active{background:#534AB7;width:18px;border-radius:3px;}
+.prog-dot.done{background:#534AB7;}
+.prog-text{font-size:11px;color:#bbb;margin-left:auto;}
+
+.form-step{display:none;}
+.form-step.active{display:block;}
+.q-label{font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:5px;line-height:1.4;}
+.q-hint{font-size:12px;color:#aaa;margin-bottom:14px;line-height:1.55;}
+
+.input-field{width:100%;background:#f9f9f7;border:0.5px solid rgba(0,0,0,0.1);border-radius:12px;padding:13px 14px;font-size:14px;color:#1a1a1a;font-family:inherit;transition:border-color 0.15s;}
+.input-field:focus{outline:none;border-color:#534AB7;background:#fff;}
+.input-field::placeholder{color:#ccc;}
+textarea.input-field{min-height:96px;resize:vertical;line-height:1.6;}
+
+.suggest-label{font-size:11px;color:#bbb;margin:14px 0 8px;}
+.chips-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.chip{font-size:12px;padding:6px 12px;border-radius:100px;background:#f5f5f2;border:0.5px solid rgba(0,0,0,0.09);color:#777;cursor:pointer;transition:all 0.12s;line-height:1.4;-webkit-user-select:none;user-select:none;}
+.chip:active{transform:scale(0.96);}
+.chip.on{background:#EEEDFE;border-color:#AFA9EC;color:#3C3489;}
+
+.opts{display:flex;flex-direction:column;gap:7px;}
+.opt{display:flex;align-items:center;gap:12px;padding:13px 14px;border:0.5px solid rgba(0,0,0,0.09);border-radius:12px;background:#f9f9f7;color:#666;font-size:13px;cursor:pointer;transition:all 0.12s;line-height:1.4;-webkit-user-select:none;user-select:none;}
+.opt:active{transform:scale(0.98);}
+.opt.on{border-color:#534AB7;background:#EEEDFE;color:#3C3489;}
+.opt-radio{width:18px;height:18px;border-radius:50%;border:1.5px solid #ddd;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.12s;}
+.opt.on .opt-radio{border-color:#534AB7;background:#534AB7;}
+.opt.on .opt-radio::after{content:'';width:7px;height:7px;border-radius:50%;background:#fff;}
+
+.or-label{text-align:center;font-size:11px;color:#ccc;margin:10px 0 8px;}
+
+.next-btn{width:100%;padding:14px;background:#534AB7;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;margin-top:14px;transition:background 0.15s;}
+.next-btn:hover{background:#6056c9;}
+.next-btn:active{transform:scale(0.98);}
+.back-btn{display:block;text-align:center;font-size:13px;color:#bbb;margin-top:12px;cursor:pointer;padding:4px;}
+.back-btn:hover{color:#888;}
+
+.thankyou{text-align:center;padding:3rem 1rem 2rem;display:none;}
+.ty-ring{width:64px;height:64px;border-radius:50%;background:#EEEDFE;border:1px solid #AFA9EC;margin:0 auto 1.25rem;display:flex;align-items:center;justify-content:center;}
+.ty-title{font-size:22px;font-weight:700;color:#1a1a1a;margin-bottom:10px;}
+.ty-sub{font-size:14px;color:#888;line-height:1.7;max-width:320px;margin:0 auto;}
+
+@media(max-width:400px){
+  .hero-name{font-size:23px;}
+  .section,.form-wrap{border-radius:14px;padding:16px;}
+  .opt{padding:12px 13px;}
+  .avatar{width:68px;height:68px;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="avatar-wrap">
+    <img class="avatar" src="data:image/jpeg;base64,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" alt="Anmol">
+    <div class="status-dot"></div>
+  </div>
+  <div class="hero-name">Hey I'm Anmol</div>
+  <div class="hero-sub">CS student at ULM · been building things since I was 15</div>
+  <div class="hero-chips">
+    <span class="hero-chip accent">Building in public</span>
+    <span class="hero-chip">PHP · Node.js · MySQL</span>
+    <span class="hero-chip">Graphic design</span>
+    <span class="hero-chip">ULM Freshman</span>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="section">
+    <div class="section-label">Who I am</div>
+    <div class="section-body">I started building websites and running a small agency at 15. Built an e-commerce platform at 17. Worked as a campus photographer and graphic designer for ULM media. Now I'm a CS freshman trying to find a real problem worth building a product around — specifically for the people on campus who are running things, managing teams, and doing way too much manually.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Things I've built</div>
+    <div class="built-item">
+      <div class="built-icon">🛒</div>
+      <div>
+        <div class="built-title">Mistiri</div>
+        <div class="built-meta">2024 · Age 17</div>
+        <div class="built-desc">Built a full e-commerce platform — online store builder, product and inventory management, online payments. Made it so small businesses could get online fast without needing to know how to code.</div>
+      </div>
+    </div>
+    <div class="built-item">
+      <div class="built-icon">🏢</div>
+      <div>
+        <div class="built-title">Anmoverse</div>
+        <div class="built-meta">2023–2025</div>
+        <div class="built-desc">Started a web agency at 15. Built sites for hotels and e-commerce stores, brokered hosting deals, brought in two friends to help, and ran it for two years.</div>
+      </div>
+    </div>
+    <div class="built-item">
+      <div class="built-icon">📚</div>
+      <div>
+        <div class="built-title">Padaii</div>
+        <div class="built-meta">2023</div>
+        <div class="built-desc">PHP-based LMS connecting students with online courses. Built the backend, integrated APIs for live and paid course delivery.</div>
+      </div>
+    </div>
+    <div class="built-item">
+      <div class="built-icon">🤖</div>
+      <div>
+        <div class="built-title">Discord bots</div>
+        <div class="built-meta">2021–2022</div>
+        <div class="built-desc">Custom Node.js bots — music, auto-roles, anime card games. Deployed on Replit, kept live 24/7 with UptimeRobot.</div>
+      </div>
+    </div>
+    <div class="built-item">
+      <div class="built-icon">📸</div>
+      <div>
+        <div class="built-title">ULM campus media</div>
+        <div class="built-meta">2025–now · Monroe, LA</div>
+        <div class="built-desc">Photographer and graphic designer for ULM Student Publication and Google Developer Student Club. Real-time athletics graphics and event coverage.</div>
+      </div>
+    </div>
+    <div class="link-row">
+      <a class="link-btn" href="mailto:whoisanmolsubediii@gmail.com">Email me</a>
+      <a class="link-btn" href="https://www.linkedin.com/in/anmolsubedi" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Why I'm reaching out</div>
+    <div class="section-body">I want to build something that actually helps people who are running departments, clubs, or teams at ULM. Not a class project — something that saves real time on real work. The best way I know how to find that is to ask the people doing it. I'm not selling anything. Takes 2 minutes. Five questions.</div>
+  </div>
+
+  <div class="form-wrap" id="form-area">
+    <div class="form-title">Quick questions</div>
+    <div class="form-sub">Faculty · Professors · RSO leaders · Dept. staff · Media teams · Athletics · Campus orgs</div>
+
+    <div class="progress-row">
+      <div class="prog-dots">
+        <div class="prog-dot active" id="pd0"></div>
+        <div class="prog-dot" id="pd1"></div>
+        <div class="prog-dot" id="pd2"></div>
+        <div class="prog-dot" id="pd3"></div>
+        <div class="prog-dot" id="pd4"></div>
+      </div>
+      <div class="prog-text" id="prog-text">1 of 5</div>
+    </div>
+
+    <div class="form-step active" id="step0">
+      <div class="q-label">First — what's your name?</div>
+      <div class="q-hint">And what's your role at ULM — professor, RSO leader, dept. coordinator, team manager?</div>
+      <input class="input-field" type="text" id="q0" placeholder="Name and role...">
+      <button class="next-btn" onclick="next(0)">Next</button>
+    </div>
+
+    <div class="form-step" id="step1">
+      <div class="q-label">What's the most annoying thing you deal with every week in your role?</div>
+      <div class="q-hint">Could be running your org, managing your team, coordinating events, reporting to admin — anything that eats time and shouldn't</div>
+      <div class="suggest-label">Tap anything that sounds familiar</div>
+      <div class="chips-row">
+        <span class="chip" onclick="tapChip(this)">Tracking member attendance manually</span>
+        <span class="chip" onclick="tapChip(this)">Making graphics for every event from scratch</span>
+        <span class="chip" onclick="tapChip(this)">Chasing people for responses and updates</span>
+        <span class="chip" onclick="tapChip(this)">Filling out the same forms and reports repeatedly</span>
+        <span class="chip" onclick="tapChip(this)">Coordinating schedules across a big team</span>
+        <span class="chip" onclick="tapChip(this)">Managing club or dept. budget in spreadsheets</span>
+        <span class="chip" onclick="tapChip(this)">Sending the same emails every semester</span>
+        <span class="chip" onclick="tapChip(this)">Onboarding new members or students every year</span>
+        <span class="chip" onclick="tapChip(this)">Publishing content across multiple platforms</span>
+        <span class="chip" onclick="tapChip(this)">Tracking game stats or athlete performance</span>
+        <span class="chip" onclick="tapChip(this)">Collecting and organising feedback or forms</span>
+        <span class="chip" onclick="tapChip(this)">Writing reports for administration</span>
+      </div>
+      <textarea class="input-field" id="q1" placeholder="Describe it — even a sentence is enough..."></textarea>
+      <button class="next-btn" onclick="next(1)">Next</button>
+      <div class="back-btn" onclick="back(1)">Back</div>
+    </div>
+
+    <div class="form-step" id="step2">
+      <div class="q-label">What do you use right now to deal with it?</div>
+      <div class="q-hint">Pick the closest one or write it below</div>
+      <div class="opts">
+        <div class="opt" onclick="pick(this,'tool')"><span class="opt-radio"></span>Google Sheets or Excel</div>
+        <div class="opt" onclick="pick(this,'tool')"><span class="opt-radio"></span>Email chains and group chats</div>
+        <div class="opt" onclick="pick(this,'tool')"><span class="opt-radio"></span>Notion, Drive, or shared docs</div>
+        <div class="opt" onclick="pick(this,'tool')"><span class="opt-radio"></span>Multiple apps stitched together</div>
+        <div class="opt" onclick="pick(this,'tool')"><span class="opt-radio"></span>Canva or Photoshop for design</div>
+        <div class="opt" onclick="pick(this,'tool')"><span class="opt-radio"></span>A university system that barely works</div>
+        <div class="opt" onclick="pick(this,'tool')"><span class="opt-radio"></span>Just doing it manually every time</div>
+      </div>
+      <div class="or-label">or write it in</div>
+      <input class="input-field" type="text" id="q2other" placeholder="Something else...">
+      <button class="next-btn" onclick="next(2)">Next</button>
+      <div class="back-btn" onclick="back(2)">Back</div>
+    </div>
+
+    <div class="form-step" id="step3">
+      <div class="q-label">If a tool fixed that problem completely what would happen?</div>
+      <div class="q-hint">Think about it from your org or department's perspective</div>
+      <div class="opts">
+        <div class="opt" onclick="pick(this,'pay')"><span class="opt-radio"></span>We'd pay for it — we have a budget for this kind of thing</div>
+        <div class="opt" onclick="pick(this,'pay')"><span class="opt-radio"></span>I'd push for it but someone else approves the spending</div>
+        <div class="opt" onclick="pick(this,'pay')"><span class="opt-radio"></span>We'd use it if it were free but budget is tight</div>
+        <div class="opt" onclick="pick(this,'pay')"><span class="opt-radio"></span>I'd recommend it to others even if we can't use it</div>
+        <div class="opt" onclick="pick(this,'pay')"><span class="opt-radio"></span>Honestly we'd probably just keep doing what we do</div>
+      </div>
+      <button class="next-btn" onclick="next(3)">Next</button>
+      <div class="back-btn" onclick="back(3)">Back</div>
+    </div>
+
+    <div class="form-step" id="step4">
+      <div class="q-label">Down for a 10 minute call about this?</div>
+      <div class="q-hint">No pressure — if yes just drop your Instagram, email, or Snapchat below</div>
+      <div class="opts">
+        <div class="opt" onclick="pick(this,'call')"><span class="opt-radio"></span>Yeah I'm down</div>
+        <div class="opt" onclick="pick(this,'call')"><span class="opt-radio"></span>Maybe — depends on when</div>
+        <div class="opt" onclick="pick(this,'call')"><span class="opt-radio"></span>Nah this form is enough</div>
+      </div>
+      <input class="input-field" type="text" id="contact" placeholder="Instagram / email / Snapchat (only if yes)" style="margin-top:10px;">
+      <button class="next-btn" onclick="submitForm()">Submit</button>
+      <div class="back-btn" onclick="back(4)">Back</div>
+    </div>
+  </div>
+
+  <div class="thankyou" id="thankyou">
+    <div class="ty-ring">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <div class="ty-title">You're the best seriously</div>
+    <div class="ty-sub">This is exactly what I needed. I'll reach out if I build something that actually solves what you described. You might be the reason it gets built.<br><br>— Anmol</div>
+  </div>
+
+</div>
+
+<script>
+const ans = {};
+const TOTAL = 5;
+
+function updateProgress(step) {
+  for (let i = 0; i < TOTAL; i++) {
+    const d = document.getElementById('pd' + i);
+    d.classList.remove('active','done');
+    if (i < step) d.classList.add('done');
+    else if (i === step) d.classList.add('active');
+  }
+  document.getElementById('prog-text').textContent = (step + 1) + ' of ' + TOTAL;
+}
+
+function tapChip(el) {
+  const ta = document.getElementById('q1');
+  const text = el.textContent.trim();
+  el.classList.toggle('on');
+  if (el.classList.contains('on')) {
+    ta.value = ta.value ? ta.value + '\n' + text : text;
+  } else {
+    ta.value = ta.value.replace('\n' + text, '').replace(text + '\n', '').replace(text, '').trim();
+  }
+}
+
+function pick(el, group) {
+  el.parentElement.querySelectorAll('.opt').forEach(o => o.classList.remove('on'));
+  el.classList.add('on');
+  ans[group] = el.textContent.trim();
+}
+
+function next(step) {
+  if (step === 0) {
+    const v = document.getElementById('q0').value.trim();
+    if (!v) { document.getElementById('q0').focus(); return; }
+    ans.name = v;
+  }
+  if (step === 1) {
+    const v = document.getElementById('q1').value.trim();
+    if (!v) { document.getElementById('q1').focus(); return; }
+    ans.problem = v;
+  }
+  if (step === 2) {
+    const o = document.getElementById('q2other').value.trim();
+    if (o) ans.tool = o;
+  }
+  document.getElementById('step' + step).classList.remove('active');
+  document.getElementById('step' + (step + 1)).classList.add('active');
+  updateProgress(step + 1);
+  document.getElementById('form-area').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function back(step) {
+  document.getElementById('step' + step).classList.remove('active');
+  document.getElementById('step' + (step - 1)).classList.add('active');
+  updateProgress(step - 1);
+  document.getElementById('form-area').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function submitForm() {
+  ans.contact = document.getElementById('contact').value.trim();
+  document.getElementById('form-area').style.display = 'none';
+  document.getElementById('thankyou').style.display = 'block';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  fetch('https://formspree.io/f/maqldvpy', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+    body: JSON.stringify(ans)
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>
